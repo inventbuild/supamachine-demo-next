@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Supamachine Demo (Next.js)
 
-## Getting Started
+Full-featured auth demo powered by [supamachine](../supamachine) — a deterministic auth state machine for Supabase.
 
-First, run the development server:
+Demonstrates **custom states**, **custom context**, **initializeApp**, **email verification**, and **password reset** — all wired to a real (local) Supabase instance.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Prerequisites
+
+- Node.js 18+
+- pnpm
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (for local Supabase)
+- [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
+
+### Install the Supabase CLI
+
+```sh
+brew install supabase/tap/supabase   # macOS
+# or: npm install -g supabase
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+# 1. Install dependencies
+pnpm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Initialize supabase setup
+supabase init
 
-## Learn More
+# 2. Start local Supabase (Docker must be running)
+supabase start
 
-To learn more about Next.js, take a look at the following resources:
+# 3. Apply the database seed (creates profiles table + trigger)
+supabase db reset
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 4. Start the dev server
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Local Supabase services
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Service      | URL                        |
+| ------------ | -------------------------- |
+| API          | http://localhost:54321     |
+| Studio       | http://localhost:54323     |
+| **Inbucket** | **http://localhost:54324** |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Inbucket** captures all emails locally — use it to click verification and password-reset links.
+
+## Auth flows
+
+### Sign up + email verification
+
+1. Go to the **Sign Up** tab and create an account.
+2. Supamachine transitions: `CHECKING → CONTEXT_LOADING → NEEDS_EMAIL_VERIFICATION`
+3. Open [Inbucket](http://localhost:54324), find the confirmation email, click the link.
+4. After verification: `NEEDS_EMAIL_VERIFICATION → NEEDS_ONBOARDING → APP_READY`
+
+### Password reset
+
+1. Go to the **Reset** tab and enter your email.
+2. Open [Inbucket](http://localhost:54324), find the reset email, click the link.
+3. You'll be redirected to `/update-password` to set a new password.
+
+## What's demonstrated
+
+| Feature            | Where                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| Custom context     | `lib/supamachine-config.ts` — `AppContext` with profile, prefs, verification status       |
+| Custom states      | `lib/supamachine-config.ts` — `NEEDS_EMAIL_VERIFICATION`, `NEEDS_ONBOARDING`, `APP_READY` |
+| `loadContext`      | Fetches profile from `profiles` table, reads `email_confirmed_at` from session            |
+| `mapState`         | Routes to custom states based on verification + onboarding status                         |
+| `initializeApp`    | Logs session info and preferences (simulates analytics / listener setup)                  |
+| `updateContext`    | Dashboard preferences (theme, notifications) + onboarding completion                      |
+| Email verification | Real flow via Supabase Auth + Inbucket                                                    |
+| Password reset     | Real flow: request → email → `/auth/callback` → `/update-password`                        |
+| Proxy (middleware) | `proxy.ts` refreshes auth tokens on every request                                         |
+
+## Environment
+
+The `.env.local` file ships with default local Supabase credentials — these are the standard `supabase start` defaults and are safe to commit for local dev.
+
+## Stop Supabase
+
+```sh
+supabase stop
+```
