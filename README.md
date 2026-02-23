@@ -30,11 +30,22 @@ supabase init
 # 2. Start local Supabase (Docker must be running)
 supabase start
 
+# update .env.local with SB keys
+
 # 3. Apply the database seed (creates profiles table + trigger)
 supabase db reset
 
 # 4. Start the dev server
 pnpm dev
+```
+
+### Environment
+
+Create `.env.local` with:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable or anon key>
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -49,6 +60,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 **Inbucket** captures all emails locally — use it to click verification and password-reset links.
 
+## Stop Supabase
+
+```sh
+supabase stop
+```
+
 ## Auth flows
 
 ### Sign up + email verification
@@ -58,11 +75,13 @@ Open [http://localhost:3000](http://localhost:3000).
 3. Open [Inbucket](http://localhost:54324), find the confirmation email, click the link.
 4. After verification: `NEEDS_EMAIL_VERIFICATION → NEEDS_ONBOARDING → APP_READY`
 
-### Password reset
+### Forgot password
 
-1. Go to the **Reset** tab and enter your email.
+1. When signed out, on the login screen go to the **Reset** tab and enter your email.
 2. Open [Inbucket](http://localhost:54324), find the reset email, click the link.
 3. You'll be redirected to `/update-password` to set a new password.
+
+_(The dashboard has a separate **Change Password** section for logged-in users — that updates the password in-place, no email.)_
 
 ## What's demonstrated
 
@@ -77,13 +96,3 @@ Open [http://localhost:3000](http://localhost:3000).
 | Email verification | Real flow via Supabase Auth + Inbucket                                                    |
 | Password reset     | Real flow: request → email → `/auth/callback` → `/update-password`                        |
 | Proxy (middleware) | `proxy.ts` refreshes auth tokens on every request                                         |
-
-## Environment
-
-The `.env.local` file ships with default local Supabase credentials — these are the standard `supabase start` defaults and are safe to commit for local dev.
-
-## Stop Supabase
-
-```sh
-supabase stop
-```

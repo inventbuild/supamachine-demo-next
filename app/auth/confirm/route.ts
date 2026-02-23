@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
     | "magiclink"
     | "signup"
     | "email_change";
-  const next = searchParams.get("next") ?? "/dashboard";
+  const next = searchParams.get("next") ?? "/";
 
   if (token_hash && type) {
     const supabase = await createClient();

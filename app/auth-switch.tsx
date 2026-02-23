@@ -29,7 +29,7 @@ function StatusBar({ status }: { status: string }) {
     <div
       className={`fixed top-0 left-0 right-0 z-50 px-4 py-1.5 text-xs font-mono text-center ${colors[status] ?? "bg-gray-100 text-gray-700"}`}
     >
-      supamachine → <strong>{status}</strong>
+      supamachine state: <strong>{status}</strong>
     </div>
   );
 }
@@ -45,12 +45,18 @@ function LoadingSpinner() {
   );
 }
 
-function ErrorDisplay({ state }: { state: AppState<AppContext, AppCustomState> }) {
+function ErrorDisplay({
+  state,
+}: {
+  state: AppState<AppContext, AppCustomState>;
+}) {
   const error = "error" in state ? state.error : null;
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-md rounded-lg border border-red-200 bg-red-50 p-6">
-        <h2 className="text-lg font-semibold text-red-900">Something went wrong</h2>
+        <h2 className="text-lg font-semibold text-red-900">
+          Something went wrong
+        </h2>
         <p className="mt-2 text-sm text-red-700">
           {error?.message ?? "An unexpected error occurred."}
         </p>
