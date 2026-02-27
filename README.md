@@ -7,7 +7,7 @@ Demonstrates **custom states**, **custom context**, **initializeApp**, **email v
 ## Prerequisites
 
 - Node.js 18+
-- pnpm
+- pnpm (or whatever package manager you prefer)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (for local Supabase)
 - [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
 

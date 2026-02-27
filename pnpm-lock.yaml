@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@inventbuild/supamachine':
-        specifier: link:../supamachine
-        version: link:../supamachine
+        specifier: ^0.4.1
+        version: 0.4.1(@supabase/supabase-js@2.97.0)(react@19.2.3)
       '@supabase/ssr':
         specifier: ^0.8.0
         version: 0.8.0(@supabase/supabase-js@2.97.0)
@@ -508,6 +508,12 @@ packages:
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [x64]
     os: [win32]
+
+  '@inventbuild/supamachine@0.4.1':
+    resolution: {integrity: sha512-XHF9XlCbDEH4d1NHGXhmCArrdj0g6DFoiPoR8nmxBIdstoX2jDb5Q1wvMji6papzXf3ftr09F51g7xEKEZdItA==}
+    peerDependencies:
+      '@supabase/supabase-js': ^2.0.0
+      react: '>=18.0.0 <20'
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2829,6 +2835,11 @@ snapshots:
 
   '@img/sharp-win32-x64@0.34.5':
     optional: true
+
+  '@inventbuild/supamachine@0.4.1(@supabase/supabase-js@2.97.0)(react@19.2.3)':
+    dependencies:
+      '@supabase/supabase-js': 2.97.0
+      react: 19.2.3
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
