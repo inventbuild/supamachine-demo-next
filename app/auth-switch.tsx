@@ -13,14 +13,15 @@ import { Dashboard } from "./(protected)/dashboard/dashboard-page";
 
 function StatusBar({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    CHECKING: "bg-yellow-100 text-yellow-800",
+    CHECKING_SESSION: "bg-yellow-100 text-yellow-800",
+    AUTHENTICATING: "bg-yellow-100 text-yellow-800",
     CONTEXT_LOADING: "bg-yellow-100 text-yellow-800",
     INITIALIZING: "bg-blue-100 text-blue-800",
     SIGNED_OUT: "bg-gray-100 text-gray-700",
     NEEDS_EMAIL_VERIFICATION: "bg-orange-100 text-orange-800",
     NEEDS_ONBOARDING: "bg-purple-100 text-purple-800",
     APP_READY: "bg-green-100 text-green-800",
-    ERROR_CHECKING: "bg-red-100 text-red-800",
+    ERROR_CHECKING_SESSION: "bg-red-100 text-red-800",
     ERROR_CONTEXT: "bg-red-100 text-red-800",
     ERROR_INITIALIZING: "bg-red-100 text-red-800",
   };
@@ -85,7 +86,8 @@ export function AuthSwitch() {
 function renderContent(state: AppState<AppContext, AppCustomState>) {
   switch (state.status) {
     case AuthStateStatus.START:
-    case AuthStateStatus.CHECKING:
+    case AuthStateStatus.CHECKING_SESSION:
+    case AuthStateStatus.AUTHENTICATING:
     case AuthStateStatus.CONTEXT_LOADING:
     case AuthStateStatus.INITIALIZING:
       return <LoadingSpinner />;
@@ -102,7 +104,7 @@ function renderContent(state: AppState<AppContext, AppCustomState>) {
     case "APP_READY":
       return <Dashboard />;
 
-    case AuthStateStatus.ERROR_CHECKING:
+    case AuthStateStatus.ERROR_CHECKING_SESSION:
     case AuthStateStatus.ERROR_CONTEXT:
     case AuthStateStatus.ERROR_INITIALIZING:
       return <ErrorDisplay state={state} />;

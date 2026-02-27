@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { AppContext, AppCustomState } from "@/lib/supamachine-config";
 
 export function NeedsEmailVerification() {
-  const { state } = useSupamachine<AppContext, AppCustomState>();
+  const { state, actions } = useSupamachine<AppContext, AppCustomState>();
   const email = state.context?.profile?.email;
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -34,10 +34,7 @@ export function NeedsEmailVerification() {
     setLoading(false);
   };
 
-  const handleSignOut = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-  };
+  const handleSignOut = () => void actions.signOut();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">

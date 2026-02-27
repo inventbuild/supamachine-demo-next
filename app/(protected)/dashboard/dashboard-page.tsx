@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { AppContext, AppCustomState } from "@/lib/supamachine-config";
 
 export function Dashboard() {
-  const { state, updateContext } = useSupamachine<AppContext, AppCustomState>();
+  const { state, updateContext, actions } = useSupamachine<AppContext, AppCustomState>();
   const ctx = state.context!;
   const session = "session" in state ? state.session : null;
 
@@ -21,7 +21,7 @@ export function Dashboard() {
             <span className="text-sm text-gray-500">
               {ctx.profile.displayName ?? ctx.profile.email}
             </span>
-            <SignOutButton />
+            <SignOutButton onSignOut={actions.signOut} />
           </div>
         </div>
       </header>
@@ -38,15 +38,10 @@ export function Dashboard() {
   );
 }
 
-function SignOutButton() {
-  const handleSignOut = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-  };
-
+function SignOutButton({ onSignOut }: { onSignOut: () => void | Promise<unknown> }) {
   return (
     <button
-      onClick={handleSignOut}
+      onClick={() => void onSignOut()}
       className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
     >
       Sign out
