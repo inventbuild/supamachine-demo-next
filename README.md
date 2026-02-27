@@ -1,6 +1,6 @@
 # Supamachine Demo (Next.js)
 
-Full-featured auth demo powered by [supamachine](../supamachine) — a deterministic auth state machine for Supabase.
+Full-featured auth demo powered by [supamachine](../supamachine), a deterministic auth state machine for Supabase.
 
 Demonstrates **custom states**, **custom context**, **initializeApp**, **email verification**, and **password reset** — all wired to a real (local) Supabase instance.
 
